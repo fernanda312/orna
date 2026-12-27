@@ -188,13 +188,13 @@ body:before{content:"";position:fixed;inset:-40%;z-index:0;pointer-events:none;b
 .jitem:active img{transform:translateY(-6px)}
 .jitem b{display:block;margin-top:10px;font-size:11.5px;font-weight:400;color:#f5ead6;line-height:1.35}
 .jitem small{color:#d9b877;font-size:11px;letter-spacing:.04em}
-</style><style>img[src^="img/"],img[src^="assets/"]{opacity:0!important}</style></head><body><div class="progress" id="progress"></div>
+</style><style>img[src^="img/"],img[src^="assets/"]{opacity:0!important}</style><style id="fix20261227e">@media(max-width:760px){*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.reveal{transition-duration:.45s!important;transition-delay:0s!important}#clipper,#clipperTrail,#clipperSoundBtn{display:none!important}}html,body{overflow-x:hidden!important}img{max-width:100%}</style></head><body><div class="progress" id="progress"></div>
 <div class="bar">entrega em Maputo e Matola · troca em 14 dias</div>
 <header><button class="menubtn" onclick="openDrawer()" aria-label="Menu">☰</button>
 <a class="logo" href="#inicio">ORNA</a>
 <div class="hbtns"><button id="accBtn" onclick="openAccount()">conta</button><button onclick="openBag()">encomenda</button></div></header>
 <div class="hero" id="inicio">
-<div class="slide on"><img src="assets/hero1.jpg" fetchpriority="high" alt="Modelo com brincos dourados"></div>
+<div class="slide on"><img loading="lazy" decoding="async" src="assets/hero1.jpg" fetchpriority="high" alt="Modelo com brincos dourados"></div>
 <div class="slide"><img src="assets/hero2.jpg" alt="Modelo com anéis dourados" loading="lazy" decoding="async"></div>
 <div class="slide"><img src="assets/hero3.jpg" alt="Modelo com joias douradas" loading="lazy" decoding="async"></div>
 <div class="dots" id="dots"><b class="on"></b><b></b><b></b></div>
@@ -223,8 +223,8 @@ body:before{content:"";position:fixed;inset:-40%;z-index:0;pointer-events:none;b
 
 <section class="videos"><div class="head reveal"><p class="eyebrow">em movimento</p><h2>o brilho, ao vivo</h2></div>
 <div class="vrow">
-<div class="vbox wide reveal"><video src="https://videos.pexels.com/video-files/5336784/5336784-sd_960_540_25fps.mp4" poster="assets/video-colar.jpg" autoplay muted loop playsinline preload="metadata"></video><div class="cap">colares dourados</div></div>
-<div class="vbox tall reveal"><video src="https://videos.pexels.com/video-files/7148180/7148180-sd_540_960_24fps.mp4" poster="assets/video-brinco.jpg" autoplay muted loop playsinline preload="metadata"></video><div class="cap">brincos</div></div>
+<div class="vbox wide reveal"><video src="https://videos.pexels.com/video-files/5336784/5336784-sd_960_540_25fps.mp4" poster="assets/video-colar.jpg" data-autoplay="1" muted loop playsinline preload="metadata"></video><div class="cap">colares dourados</div></div>
+<div class="vbox tall reveal"><video src="https://videos.pexels.com/video-files/7148180/7148180-sd_540_960_24fps.mp4" poster="assets/video-brinco.jpg" data-autoplay="1" muted loop playsinline preload="metadata"></video><div class="cap">brincos</div></div>
 </div></section>
 <section class="split" id="sobre"><div class="ph reveal"><img src="assets/sobre.jpg" alt="Modelo com joias douradas" loading="lazy" decoding="async"></div>
 <div class="reveal"><p class="eyebrow">sobre a ORNA</p><h2>feita à mão, pensada para durar</h2>
@@ -267,11 +267,11 @@ body:before{content:"";position:fixed;inset:-40%;z-index:0;pointer-events:none;b
 <div class="sheet" id="infoSheet"><button class="x" onclick="closeAll()">×</button><div id="infoBody"></div></div>
 <div class="sheet" id="adminSheet"><button class="x" onclick="closeAll()">×</button><div id="adminBody"></div></div>
 <div class="toast" id="toast"></div>
-<script src="supabase.js?v=20261227d"></script>
-<script src="img-1.js?v=20261227d"></script>
-<script src="img-2.js?v=20261227d"></script>
-<script src="img-3.js?v=20261227d"></script>
-<script src="img-swap.js?v=20261227d"></script>
+<script src="supabase.js?v=20261227e"></script>
+<script src="img-1.js?v=20261227e"></script>
+<script defer src="img-2.js?v=20261227e"></script>
+<script defer src="img-3.js?v=20261227e"></script>
+<script defer src="img-swap.js?v=20261227e"></script>
 <script>
 const PRODUCTS=[
 {id:1,name:"Colar Corrente Elos",cat:"Colares",price:3450,img:"assets/p-corrente.webp",mat:"Banho de ouro 18k sobre prata 925",desc:"Corrente de elos alongados, 45 cm. Usa-se sozinha ou com medalha."},
@@ -331,7 +331,7 @@ document.querySelectorAll(".card").forEach(el=>io.observe(el))}
 $("jewelTrack").innerHTML=[...PRODUCTS.slice(0,12),...PRODUCTS.slice(0,12)].map(p=>`<figure class="jitem" onclick="openProduct(${p.id})"><img src="${p.img}" alt="${p.name}" loading="lazy" decoding="async"><b>${p.name}</b><small>${fmt(p.price)}</small></figure>`).join("");
 renderFilters();renderShop();
 function openProduct(id){const p=PRODUCTS.find(x=>x.id===id);
-$("productBody").innerHTML=`<div class="pdetail"><div class="ph"><img src="${p.img}" alt="${p.name}"></div><div>
+$("productBody").innerHTML=`<div class="pdetail"><div class="ph"><img loading="lazy" decoding="async" src="${p.img}" alt="${p.name}"></div><div>
 <p class="eyebrow">${p.cat.toLowerCase()}</p><h2>${p.name}</h2><div class="price">${fmt(p.price)}</div>
 <p class="mt" style="color:#e6d9c2">${p.desc}</p>
 <label>Tamanho / medida</label><select id="psize">${(p.cat==="Anéis"?["14","16","18","20"]:p.cat==="Colares"?["40 cm","42 cm","45 cm","50 cm"]:p.cat==="Pulseiras"?["P","M","G"]:["Único"]).map(o=>`<option>${o}</option>`).join("")}</select>
@@ -347,7 +347,7 @@ function bagTotal(){return bag.reduce((s,b)=>s+linePrice(b),0)}
 function openBag(){renderBag();openSheet("bagSheet")}
 function renderBag(){
 $("bagBody").innerHTML=bag.length?bag.map((b,i)=>{const p=PRODUCTS.find(x=>x.id===b.id);return `<div class="line">
-<img src="${p.img}" alt="${p.name}"><div><b>${p.name}</b><br><small>${b.size} · ${b.qty} × ${fmt(b.price||unitPrice(p,b.size))}</small></div>
+<img loading="lazy" decoding="async" src="${p.img}" alt="${p.name}"><div><b>${p.name}</b><br><small>${b.size} · ${b.qty} × ${fmt(b.price||unitPrice(p,b.size))}</small></div>
 <strong>${fmt(linePrice(b))}</strong><button class="rm" onclick="rmBag(${i})" aria-label="Retirar">×</button></div>`}).join("")
 +`<div class="total"><span>Total</span><strong>${fmt(bagTotal())}</strong></div>`:`<p>Ainda não escolheu peças.</p><p class="mt"><button class="btn" onclick="closeAll();goShop()">ver a coleção</button></p>`;
 $("checkoutBox").innerHTML=bag.length?`
@@ -514,4 +514,15 @@ addEventListener("keydown",e=>e.key==="Escape"&&closeAll());
  sync();
 })();
 </script>
-</body></html>
+<script id="fix20261227e">(function(){
+function M(){return window.IMG||(typeof IMG!=='undefined'?IMG:null)}
+function scan(){var m=M();document.querySelectorAll('img[src],video[poster]').forEach(function(el){var s=el.getAttribute('src');if(m&&s&&m[s]&&s!==m[s])el.src=m[s];var p=el.getAttribute('poster');if(m&&p&&m[p])el.poster=m[p];if(el.tagName==='VIDEO'&&s&&window.MEDIA&&MEDIA[s]&&el.src!==MEDIA[s])el.src=MEDIA[s];});}
+var n=0,t=setInterval(function(){scan();if(++n>50)clearInterval(t)},400);
+window.addEventListener('load',function(){scan();setTimeout(scan,800);});
+document.addEventListener('DOMContentLoaded',function(){
+ scan();
+ var vids=document.querySelectorAll('video');
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.preload='auto';var pr=v.play&&v.play();if(pr&&pr.catch)pr.catch(function(){});}else if(v.pause)v.pause();});},{threshold:.15});vids.forEach(function(v){io.observe(v)});}
+ setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight*1.2)el.classList.add('in')});},1600);
+});
+})();</script></body></html>
