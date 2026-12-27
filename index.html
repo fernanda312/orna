@@ -195,8 +195,8 @@ body:before{content:"";position:fixed;inset:-40%;z-index:0;pointer-events:none;b
 <div class="hbtns"><button id="accBtn" onclick="openAccount()">conta</button><button onclick="openBag()">encomenda</button></div></header>
 <div class="hero" id="inicio">
 <div class="slide on"><img src="assets/hero1.jpg" alt="Modelo com brincos dourados"></div>
-<div class="slide"><img src="assets/hero2.jpg" alt="Modelo com anéis dourados" loading="lazy"></div>
-<div class="slide"><img src="assets/hero3.jpg" alt="Modelo com joias douradas" loading="lazy"></div>
+<div class="slide"><img src="assets/hero2.jpg" alt="Modelo com anéis dourados" loading="eager"></div>
+<div class="slide"><img src="assets/hero3.jpg" alt="Modelo com joias douradas" loading="eager"></div>
 <div class="dots" id="dots"><b class="on"></b><b></b><b></b></div>
 </div>
 <section class="jewel-strip"><div class="jhead"><h2>as peças</h2><span>toque para ver</span></div><div class="jtrack" id="jewelTrack"></div></section>
@@ -211,11 +211,11 @@ body:before{content:"";position:fixed;inset:-40%;z-index:0;pointer-events:none;b
 <input id="search" placeholder="procurar colar, argola, anel…" oninput="renderShop()">
 <div class="grid" id="grid"></div><div id="moreBox" style="text-align:center;margin-top:34px"></div></section>
 <section><div class="cols">
-<article class="col reveal"><img src="assets/col-perola.jpg" alt="Colar de pérolas" loading="lazy"><div class="in">
+<article class="col reveal"><img src="assets/col-perola.jpg" alt="Colar de pérolas" loading="eager"><div class="in">
 <p class="eyebrow" style="color:#e8e0d0">coleção</p><h3>pérola</h3>
 <p>Pérolas de água doce com banho de ouro de 18 quilates.</p>
 <button class="btn" onclick="filterCat('Colares')">comprar agora</button></div></article>
-<article class="col reveal"><img src="assets/col-heranca.jpg" alt="Modelo com argolas e anéis dourados" loading="lazy"><div class="in">
+<article class="col reveal"><img src="assets/col-heranca.jpg" alt="Modelo com argolas e anéis dourados" loading="eager"><div class="in">
 <p class="eyebrow" style="color:#e8e0d0">coleção</p><h3>herança</h3>
 <p>Anéis e argolas de presença, para passar de geração em geração.</p>
 <button class="btn" onclick="filterCat('Anéis')">comprar agora</button></div></article>
@@ -226,7 +226,7 @@ body:before{content:"";position:fixed;inset:-40%;z-index:0;pointer-events:none;b
 <div class="vbox wide reveal"><video src="https://videos.pexels.com/video-files/5336784/5336784-sd_960_540_25fps.mp4" poster="assets/video-colar.jpg" autoplay muted loop playsinline preload="metadata"></video><div class="cap">colares dourados</div></div>
 <div class="vbox tall reveal"><video src="https://videos.pexels.com/video-files/7148180/7148180-sd_540_960_24fps.mp4" poster="assets/video-brinco.jpg" autoplay muted loop playsinline preload="metadata"></video><div class="cap">brincos</div></div>
 </div></section>
-<section class="split" id="sobre"><div class="ph reveal"><img src="assets/sobre.jpg" alt="Modelo com joias douradas" loading="lazy"></div>
+<section class="split" id="sobre"><div class="ph reveal"><img src="assets/sobre.jpg" alt="Modelo com joias douradas" loading="eager"></div>
 <div class="reveal"><p class="eyebrow">sobre a ORNA</p><h2>feita à mão, pensada para durar</h2>
 <p>Cada peça é acabada à mão e banhada a ouro sobre prata 925. Produzimos em pequenas séries, sem desperdício.</p>
 <p>Se a peça perder o brilho no primeiro ano, voltamos a banhá-la sem custo.</p>
@@ -332,7 +332,7 @@ document.querySelectorAll("#dots b").forEach((s,i)=>s.classList.toggle("on",i===
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08,rootMargin:"0px 0px -6% 0px"});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 $("catTrack").innerHTML=[...CATS,...CATS].map(([n,img,c])=>`<a class="cat" href="#loja" onclick="filterCat('${n}')">
-<div class="ph ${c?'contain':''}"><img src="${img}" alt="${n}" loading="lazy"></div><span>${n.toLowerCase()}</span><small>comprar agora</small></a>`).join("");
+<div class="ph ${c?'contain':''}"><img src="${img}" alt="${n}" loading="eager"></div><span>${n.toLowerCase()}</span><small>comprar agora</small></a>`).join("");
 function renderFilters(){$("filters").innerHTML=["Todos","Colares","Brincos","Anéis","Pulseiras"].map(c=>
 `<button class="${filter===c?'on':''}" onclick="filterCat('${c}',false)">${c.toLowerCase()}</button>`).join("")}
 function filterCat(c,scroll=true){filter=c;showMore=false;renderFilters();renderShop();if(scroll)goShop()}
@@ -343,11 +343,11 @@ const list=(!showMore&&filter==="Todos"&&!q)?all.slice(0,12):all;
 $("moreBox").innerHTML=(!showMore&&filter==="Todos"&&!q&&all.length>12)?`<button class="btn" onclick="showMore=true;renderShop()">ver mais peças (${all.length-12})</button>`:"";
 $("grid").innerHTML=list.length?list.map((p,i)=>`<article class="card v${i%6}" style="--d:${(i%6)*0.09}s;--tilt:${i%2?2:-2}deg" onclick="openProduct(${p.id})">
 <span class="num">${String(i+1).padStart(2,"0")}</span><span class="tag">${p.cat}</span>
-<div class="frame"><div class="ph"><img src="${p.img}" alt="${p.name}" loading="lazy"></div></div>
+<div class="frame"><div class="ph"><img src="${p.img}" alt="${p.name}" loading="eager"></div></div>
 <div class="info"><h3>${p.name}</h3><small>${p.mat}</small><span class="price">${fmt(p.price)}</span><span class="ver">↗</span></div></article>`).join("")
 :`<p>Sem peças para esta procura.</p>`;
 document.querySelectorAll(".card").forEach(el=>io.observe(el))}
-$("jewelTrack").innerHTML=[...PRODUCTS.slice(0,12),...PRODUCTS.slice(0,12)].map(p=>`<figure class="jitem" onclick="openProduct(${p.id})"><img src="${p.img}" alt="${p.name}" loading="lazy"><b>${p.name}</b><small>${fmt(p.price)}</small></figure>`).join("");
+$("jewelTrack").innerHTML=[...PRODUCTS.slice(0,12),...PRODUCTS.slice(0,12)].map(p=>`<figure class="jitem" onclick="openProduct(${p.id})"><img src="${p.img}" alt="${p.name}" loading="eager"><b>${p.name}</b><small>${fmt(p.price)}</small></figure>`).join("");
 renderFilters();renderShop();
 function openProduct(id){const p=PRODUCTS.find(x=>x.id===id);
 $("productBody").innerHTML=`<div class="pdetail"><div class="ph"><img src="${p.img}" alt="${p.name}"></div><div>
