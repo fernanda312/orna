@@ -188,15 +188,15 @@ body:before{content:"";position:fixed;inset:-40%;z-index:0;pointer-events:none;b
 .jitem:active img{transform:translateY(-6px)}
 .jitem b{display:block;margin-top:10px;font-size:11.5px;font-weight:400;color:#f5ead6;line-height:1.35}
 .jitem small{color:#d9b877;font-size:11px;letter-spacing:.04em}
-</style><style>img[src^="img/"],img[src^="assets/"]{opacity:0!important}</style><style id="fix20261227e">@media(max-width:760px){*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.reveal{transition-duration:.45s!important;transition-delay:0s!important}#clipper,#clipperTrail,#clipperSoundBtn{display:none!important}}html,body{overflow-x:hidden!important}img{max-width:100%}</style></head><body><div class="progress" id="progress"></div>
+</style><style>img[src^="img/"],img[src^="assets/"]{opacity:0!important}</style><style id="fix20261227f">@media(max-width:760px){*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.reveal{transition-duration:.45s!important;transition-delay:0s!important}#clipper,#clipperTrail,#clipperSoundBtn{display:none!important}}html,body{overflow-x:hidden!important}img{max-width:100%}</style></head><body><div class="progress" id="progress"></div>
 <div class="bar">entrega em Maputo e Matola · troca em 14 dias</div>
 <header><button class="menubtn" onclick="openDrawer()" aria-label="Menu">☰</button>
 <a class="logo" href="#inicio">ORNA</a>
 <div class="hbtns"><button id="accBtn" onclick="openAccount()">conta</button><button onclick="openBag()">encomenda</button></div></header>
 <div class="hero" id="inicio">
-<div class="slide on"><img loading="lazy" decoding="async" src="assets/hero1.jpg" fetchpriority="high" alt="Modelo com brincos dourados"></div>
-<div class="slide"><img src="assets/hero2.jpg" alt="Modelo com anéis dourados" loading="lazy" decoding="async"></div>
-<div class="slide"><img src="assets/hero3.jpg" alt="Modelo com joias douradas" loading="lazy" decoding="async"></div>
+<div class="slide on"><img loading="lazy" decoding="async" src="assets/hero1.jpg" alt="Modelo com brincos dourados"></div>
+<div class="slide"><img src="assets/hero2.jpg" alt="Modelo com anéis dourados" loading="eager"></div>
+<div class="slide"><img src="assets/hero3.jpg" alt="Modelo com joias douradas" loading="eager"></div>
 <div class="dots" id="dots"><b class="on"></b><b></b><b></b></div>
 </div>
 <section class="jewel-strip"><div class="jhead"><h2>as peças</h2><span>toque para ver</span></div><div class="jtrack" id="jewelTrack"></div></section>
@@ -211,11 +211,11 @@ body:before{content:"";position:fixed;inset:-40%;z-index:0;pointer-events:none;b
 <input id="search" placeholder="procurar colar, argola, anel…" oninput="renderShop()">
 <div class="grid" id="grid"></div><div id="moreBox" style="text-align:center;margin-top:34px"></div></section>
 <section><div class="cols">
-<article class="col reveal"><img src="assets/col-perola.jpg" alt="Colar de pérolas" loading="lazy" decoding="async"><div class="in">
+<article class="col reveal"><img src="assets/col-perola.jpg" alt="Colar de pérolas" loading="eager"><div class="in">
 <p class="eyebrow" style="color:#e8e0d0">coleção</p><h3>pérola</h3>
 <p>Pérolas de água doce com banho de ouro de 18 quilates.</p>
 <button class="btn" onclick="filterCat('Colares')">comprar agora</button></div></article>
-<article class="col reveal"><img src="assets/col-heranca.jpg" alt="Modelo com argolas e anéis dourados" loading="lazy" decoding="async"><div class="in">
+<article class="col reveal"><img src="assets/col-heranca.jpg" alt="Modelo com argolas e anéis dourados" loading="eager"><div class="in">
 <p class="eyebrow" style="color:#e8e0d0">coleção</p><h3>herança</h3>
 <p>Anéis e argolas de presença, para passar de geração em geração.</p>
 <button class="btn" onclick="filterCat('Anéis')">comprar agora</button></div></article>
@@ -226,7 +226,7 @@ body:before{content:"";position:fixed;inset:-40%;z-index:0;pointer-events:none;b
 <div class="vbox wide reveal"><video src="https://videos.pexels.com/video-files/5336784/5336784-sd_960_540_25fps.mp4" poster="assets/video-colar.jpg" data-autoplay="1" muted loop playsinline preload="metadata"></video><div class="cap">colares dourados</div></div>
 <div class="vbox tall reveal"><video src="https://videos.pexels.com/video-files/7148180/7148180-sd_540_960_24fps.mp4" poster="assets/video-brinco.jpg" data-autoplay="1" muted loop playsinline preload="metadata"></video><div class="cap">brincos</div></div>
 </div></section>
-<section class="split" id="sobre"><div class="ph reveal"><img src="assets/sobre.jpg" alt="Modelo com joias douradas" loading="lazy" decoding="async"></div>
+<section class="split" id="sobre"><div class="ph reveal"><img src="assets/sobre.jpg" alt="Modelo com joias douradas" loading="eager"></div>
 <div class="reveal"><p class="eyebrow">sobre a ORNA</p><h2>feita à mão, pensada para durar</h2>
 <p>Cada peça é acabada à mão e banhada a ouro sobre prata 925. Produzimos em pequenas séries, sem desperdício.</p>
 <p>Se a peça perder o brilho no primeiro ano, voltamos a banhá-la sem custo.</p>
@@ -267,11 +267,30 @@ body:before{content:"";position:fixed;inset:-40%;z-index:0;pointer-events:none;b
 <div class="sheet" id="infoSheet"><button class="x" onclick="closeAll()">×</button><div id="infoBody"></div></div>
 <div class="sheet" id="adminSheet"><button class="x" onclick="closeAll()">×</button><div id="adminBody"></div></div>
 <div class="toast" id="toast"></div>
-<script src="supabase.js?v=20261227e"></script>
-<script src="img-1.js?v=20261227e"></script>
-<script defer src="img-2.js?v=20261227e"></script>
-<script defer src="img-3.js?v=20261227e"></script>
-<script defer src="img-swap.js?v=20261227e"></script>
+<script src="supabase.js?v=20261227f"></script>
+<script src="img-1.js?v=20261227f"></script>
+<script defer src="img-2.js?v=20261227f"></script>
+<script defer src="img-3.js?v=20261227f"></script>
+<script defer src="img-4.js?v=20261227f"></script>
+<script defer src="img-5.js?v=20261227f"></script>
+<script defer src="img-6.js?v=20261227f"></script>
+<script defer src="img-7.js?v=20261227f"></script>
+<script defer src="img-8.js?v=20261227f"></script>
+<script defer src="img-9.js?v=20261227f"></script>
+<script defer src="img-10.js?v=20261227f"></script>
+<script defer src="img-11.js?v=20261227f"></script>
+<script defer src="img-12.js?v=20261227f"></script>
+<script defer src="img-13.js?v=20261227f"></script>
+<script defer src="img-14.js?v=20261227f"></script>
+<script defer src="img-15.js?v=20261227f"></script>
+<script defer src="img-16.js?v=20261227f"></script>
+<script defer src="img-17.js?v=20261227f"></script>
+<script defer src="img-18.js?v=20261227f"></script>
+<script defer src="img-19.js?v=20261227f"></script>
+<script defer src="img-20.js?v=20261227f"></script>
+<script defer src="img-21.js?v=20261227f"></script>
+<script defer src="img-22.js?v=20261227f"></script>
+<script defer src="img-swap.js?v=20261227f"></script>
 <script>
 const PRODUCTS=[
 {id:1,name:"Colar Corrente Elos",cat:"Colares",price:3450,img:"assets/p-corrente.webp",mat:"Banho de ouro 18k sobre prata 925",desc:"Corrente de elos alongados, 45 cm. Usa-se sozinha ou com medalha."},
@@ -286,14 +305,14 @@ const PRODUCTS=[
 {id:10,name:"Anel Corrente",cat:"Anéis",price:2450,img:"assets/p-anel-corrente.webp",mat:"Banho de ouro 18k sobre prata 925",desc:"Elos de corrente em forma de anel. Tamanhos 14 a 20."},
 {id:11,name:"Pulseira Rígida Fina",cat:"Pulseiras",price:3750,img:"assets/p-pulseira.webp",mat:"Banho de ouro 18k sobre prata 925",desc:"Aro fino e leve, para usar sozinho ou em conjunto."},
 {id:12,name:"Pulseira Aberta",cat:"Pulseiras",price:3950,img:"assets/p-cuff.webp",mat:"Banho de ouro 18k sobre prata 925",desc:"Pulseira aberta ajustável, acabamento polido."},
-{id:13,name:"Colar Pérola Clássico",cat:"Colares",price:4650,img:"assets/p-perola-classico.jpg",mat:"Pérolas de água doce, fecho banhado a ouro 18k",desc:"Fio clássico de pérolas selecionadas, 42 cm, para usar sozinho ou em camadas."},
+{id:13,name:"Colar Pérola Clássico",cat:"Colares",price:4650,img:"assets/col-perola.jpg",mat:"Pérolas de água doce, fecho banhado a ouro 18k",desc:"Fio clássico de pérolas selecionadas, 42 cm, para usar sozinho ou em camadas."},
 {id:14,name:"Colar Medalha",cat:"Colares",price:3150,img:"assets/p-colar.jpg",mat:"Banho de ouro 18k sobre prata 925",desc:"Corrente fina com medalha redonda polida, 45 cm."},
-{id:15,name:"Brincos Herança",cat:"Brincos",price:2450,img:"assets/p-brincos-heranca.jpg",mat:"Banho de ouro 18k sobre prata 925",desc:"Brincos de presença com acabamento polido, leves para todo o dia."},
-{id:16,name:"Argolas Noite",cat:"Brincos",price:2750,img:"assets/p-argolas-noite.jpg",mat:"Banho de ouro 18k sobre prata 925",desc:"Argolas médias de perfil cheio, fecho seguro."},
-{id:17,name:"Brincos Botão Dourado",cat:"Brincos",price:1850,img:"assets/p-botao.jpg",mat:"Banho de ouro 18k sobre prata 925",desc:"Botão dourado clássico com fecho de rosca, confortável para dormir."},
-{id:18,name:"Argola Fina Perfil",cat:"Brincos",price:2150,img:"assets/p-argola-perfil.jpg",mat:"Banho de ouro 18k sobre prata 925",desc:"Argola fina de 35 mm, acabamento espelhado."},
+{id:15,name:"Brincos Herança",cat:"Brincos",price:2450,img:"assets/col-heranca.jpg",mat:"Banho de ouro 18k sobre prata 925",desc:"Brincos de presença com acabamento polido, leves para todo o dia."},
+{id:16,name:"Argolas Noite",cat:"Brincos",price:2750,img:"assets/hero1.jpg",mat:"Banho de ouro 18k sobre prata 925",desc:"Argolas médias de perfil cheio, fecho seguro."},
+{id:17,name:"Brincos Botão Dourado",cat:"Brincos",price:1850,img:"assets/hero3.jpg",mat:"Banho de ouro 18k sobre prata 925",desc:"Botão dourado clássico com fecho de rosca, confortável para dormir."},
+{id:18,name:"Argola Fina Perfil",cat:"Brincos",price:2150,img:"assets/sobre.jpg",mat:"Banho de ouro 18k sobre prata 925",desc:"Argola fina de 35 mm, acabamento espelhado."},
 {id:19,name:"Anel Largo Texturado",cat:"Anéis",price:3350,img:"assets/p-anel2.jpg",mat:"Banho de ouro 18k sobre prata 925",desc:"Aro largo com textura fina escovada. Tamanhos 14 a 20."},
-{id:20,name:"Pulseiras Douradas em Conjunto",cat:"Pulseiras",price:5450,img:"assets/p-pulseiras-conjunto.jpg",mat:"Banho de ouro 18k sobre prata 925",desc:"Conjunto de pulseiras rígidas finas para usar juntas ou separadas."}
+{id:20,name:"Pulseiras Douradas em Conjunto",cat:"Pulseiras",price:5450,img:"assets/hero2.jpg",mat:"Banho de ouro 18k sobre prata 925",desc:"Conjunto de pulseiras rígidas finas para usar juntas ou separadas."}
 ];
 const CATS=[["Colares","assets/p-corrente.webp",1],["Brincos","assets/p-argolas.webp",1],["Anéis","assets/p-anel-triplo.webp",1],["Pulseiras","assets/p-cuff.webp",1]];
 const fmt=n=>n.toLocaleString("pt-PT")+" MT";
@@ -313,7 +332,7 @@ document.querySelectorAll("#dots b").forEach((s,i)=>s.classList.toggle("on",i===
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08,rootMargin:"0px 0px -6% 0px"});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 $("catTrack").innerHTML=[...CATS,...CATS].map(([n,img,c])=>`<a class="cat" href="#loja" onclick="filterCat('${n}')">
-<div class="ph ${c?'contain':''}"><img src="${img}" alt="${n}" loading="lazy" decoding="async"></div><span>${n.toLowerCase()}</span><small>comprar agora</small></a>`).join("");
+<div class="ph ${c?'contain':''}"><img src="${img}" alt="${n}" loading="eager"></div><span>${n.toLowerCase()}</span><small>comprar agora</small></a>`).join("");
 function renderFilters(){$("filters").innerHTML=["Todos","Colares","Brincos","Anéis","Pulseiras"].map(c=>
 `<button class="${filter===c?'on':''}" onclick="filterCat('${c}',false)">${c.toLowerCase()}</button>`).join("")}
 function filterCat(c,scroll=true){filter=c;showMore=false;renderFilters();renderShop();if(scroll)goShop()}
@@ -324,11 +343,11 @@ const list=(!showMore&&filter==="Todos"&&!q)?all.slice(0,12):all;
 $("moreBox").innerHTML=(!showMore&&filter==="Todos"&&!q&&all.length>12)?`<button class="btn" onclick="showMore=true;renderShop()">ver mais peças (${all.length-12})</button>`:"";
 $("grid").innerHTML=list.length?list.map((p,i)=>`<article class="card v${i%6}" style="--d:${(i%6)*0.09}s;--tilt:${i%2?2:-2}deg" onclick="openProduct(${p.id})">
 <span class="num">${String(i+1).padStart(2,"0")}</span><span class="tag">${p.cat}</span>
-<div class="frame"><div class="ph"><img src="${p.img}" alt="${p.name}" loading="lazy" decoding="async"></div></div>
+<div class="frame"><div class="ph"><img src="${p.img}" alt="${p.name}" loading="eager"></div></div>
 <div class="info"><h3>${p.name}</h3><small>${p.mat}</small><span class="price">${fmt(p.price)}</span><span class="ver">↗</span></div></article>`).join("")
 :`<p>Sem peças para esta procura.</p>`;
 document.querySelectorAll(".card").forEach(el=>io.observe(el))}
-$("jewelTrack").innerHTML=[...PRODUCTS.slice(0,12),...PRODUCTS.slice(0,12)].map(p=>`<figure class="jitem" onclick="openProduct(${p.id})"><img src="${p.img}" alt="${p.name}" loading="lazy" decoding="async"><b>${p.name}</b><small>${fmt(p.price)}</small></figure>`).join("");
+$("jewelTrack").innerHTML=[...PRODUCTS.slice(0,12),...PRODUCTS.slice(0,12)].map(p=>`<figure class="jitem" onclick="openProduct(${p.id})"><img src="${p.img}" alt="${p.name}" loading="eager"><b>${p.name}</b><small>${fmt(p.price)}</small></figure>`).join("");
 renderFilters();renderShop();
 function openProduct(id){const p=PRODUCTS.find(x=>x.id===id);
 $("productBody").innerHTML=`<div class="pdetail"><div class="ph"><img loading="lazy" decoding="async" src="${p.img}" alt="${p.name}"></div><div>
@@ -514,7 +533,7 @@ addEventListener("keydown",e=>e.key==="Escape"&&closeAll());
  sync();
 })();
 </script>
-<script id="fix20261227e">(function(){
+<script id="fix20261227f">(function(){
 function M(){return window.IMG||(typeof IMG!=='undefined'?IMG:null)}
 function scan(){var m=M();document.querySelectorAll('img[src],video[poster]').forEach(function(el){var s=el.getAttribute('src');if(m&&s&&m[s]&&s!==m[s])el.src=m[s];var p=el.getAttribute('poster');if(m&&p&&m[p])el.poster=m[p];if(el.tagName==='VIDEO'&&s&&window.MEDIA&&MEDIA[s]&&el.src!==MEDIA[s])el.src=MEDIA[s];});}
 var n=0,t=setInterval(function(){scan();if(++n>50)clearInterval(t)},400);
